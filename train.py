@@ -1,3 +1,12 @@
+# установка зависимостей:
+# pip install -r requirements.txt
+
+# запуск train.py прямо в VSCode
+
+# UI mlflow через CLI в корне проекта:
+# mlflow ui
+
+
 import mlflow
 import joblib
 
@@ -29,6 +38,9 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(levelname)s: %(message)s"
 )
+
+mlflow.set_tracking_uri(f"file:///{BASE_DIR.as_posix()}/mlruns")
+mlflow.set_experiment("boosting_with_huber")
 
 
 
